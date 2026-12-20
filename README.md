@@ -27,17 +27,17 @@ customizations out of protected paths before upgrading.
 
 ## Check a candidate
 
-Contributors need Make and Python 3.11 or newer. Set `PYTHON` to select an
-interpreter. Run these commands in the reference repository.
+Run the following command at the root of this checkout using a trusted
+build of [Agent CLI](https://github.com/upmetech/agent-cli).
 
 ```sh
-make verify
-make package OUT=../candidate.tar
+agent-cli check-reference
 ```
 
-The archive is a local fixture containing release metadata and the files above.
-Choose an unused output path. Development snapshots may use `UNRELEASED` in
-either digest field. The archive cannot be used to bypass CLI release checks.
+The command runs offline. It checks the required documents, skill headers,
+file layout and release metadata without installing the checkout or changing
+the project. Development snapshots may use `UNRELEASED` in either digest field.
+No build tools or Python installation are required in this repository.
 
 ## Prepare a stable release
 
@@ -48,7 +48,7 @@ either digest field. The archive cannot be used to bypass CLI release checks.
    leading `v`. Copy the macOS ARM64 digest to `sha256_darwin_arm64` and
    the Linux AMD64 digest to `sha256_linux_x86_64`. Set `workspace.version`
    to the new workspace version, which can differ from the engine version.
-3. Run `make verify-release` on the proposed commit. This checks file layout,
+3. Run `agent-cli check-reference --release` on the proposed commit. This checks file layout,
    version syntax and both digest formats. Independently compare both values
    with the approved binaries. The offline checks do not download assets.
 4. Require independent owner approval, protected branches and tags, and
@@ -57,7 +57,7 @@ either digest field. The archive cannot be used to bypass CLI release checks.
    `vX.Y.Z` workspace tag. Keep previous tags intact for upgrades.
 
 The CLI resolves the stable tag to a commit and reads the GitHub tree and
-contents at that revision. No candidate archive needs to be uploaded.
+contents at that revision. Publish the tracked files directly from Git.
 
 ## License
 
