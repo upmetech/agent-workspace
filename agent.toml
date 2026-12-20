@@ -1,0 +1,11 @@
+[workspace]
+version = "0.1.0"
+
+[engine]
+version = "0.1.0"
+sha256_darwin_arm64 = "UNRELEASED"
+sha256_linux_x86_64 = "UNRELEASED"
+
+[template]
+enabled = false
+reason = "This repository defines the reference workspace itself"
