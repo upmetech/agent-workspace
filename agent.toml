@@ -3,8 +3,8 @@ version = "0.1.0"
 
 [engine]
 version = "0.1.0"
-sha256_darwin_arm64 = "UNRELEASED"
-sha256_linux_x86_64 = "UNRELEASED"
+sha256_darwin_arm64 = "83c5a73e4330f1a8ec7c1644ca6587f139935628d8f05803d3134864cc827586"
+sha256_linux_x86_64 = "55d31c502e338c1ac640f15dfdc7e03e0885605e301fdf9ded327997188051f0"
 
 [template]
 enabled = false
